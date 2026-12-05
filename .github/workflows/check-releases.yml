@@ -1,6 +1,6 @@
 name: Check for new z13 releases
 
-# Opens (or updates) a GitHub issue when z13ctl-plus or z13gui-plus publishes a
+# Opens (or updates) a GitHub issue when z13ctl or z13gui publishes a
 # release newer than the version pinned in build_files/build.sh.
 # It never edits the build itself: you review the release notes, then update
 # the version and checksum by hand.
@@ -32,7 +32,7 @@ jobs:
           check() {
             local name="$1" repo="$2" varname="$3"
 
-            # Read the pinned version out of build.sh, e.g. Z13CTL_PLUS_VERSION="2.5.1"
+            # Read the pinned version out of build.sh, e.g. Z13CTL_VERSION="1.4.4"
             local current
             current="$(grep -E "^${varname}=" build_files/build.sh | head -1 | cut -d'"' -f2)"
             if [[ -z "${current}" ]]; then
@@ -73,7 +73,7 @@ jobs:
           2. Edit \`build_files/build.sh\`: set \`${varname}\` to \`${latest}\` and update the matching \`*_SHA256\` value.
              Confirm the checksum against the release page, not only against the digest above.
           3. Commit. The build runs its guard checks and fails if the update breaks something.
-          4. After switching to the new image, test on the Z13 (\`z13ctl-plus status\`, undervolt, GUI).
+          4. After switching to the new image, test on the Z13 (\`z13ctl status\`, undervolt, GUI).
           EOF
             )"
 
@@ -90,5 +90,5 @@ jobs:
             fi
           }
 
-          check "z13ctl-plus" "aic0d3r/z13ctl-plus" "Z13CTL_PLUS_VERSION"
-          check "z13gui-plus" "aic0d3r/z13gui-plus" "Z13GUI_PLUS_VERSION"
+          check "z13ctl" "dahui/z13ctl" "Z13CTL_VERSION"
+          check "z13gui" "dahui/z13gui" "Z13GUI_VERSION"
